@@ -5,6 +5,11 @@
       "status": "out",
       "changed_at": "2026-11-06 10:16:02",
       "last_problem": "unknown"
+    },
+    "https://store.nintendo.co.kr/zeldaocarina": {
+      "name": "[추첨 판매 응모] 시간의 오카리나 젤다의 전설 [12/17(목) 당첨 발표]",
+      "status": "lottery",
+      "changed_at": "2026-12-07 12:18:51"
     }
   }
 }
