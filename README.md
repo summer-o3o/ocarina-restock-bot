@@ -4,7 +4,7 @@
 GitHub Actions에서 돌아가서 서버 없이 무료로 24시간 동작해요.
 
 지금 확인하는 상품
-- [젤다의 전설 시간의 오카리나](https://store.nintendo.co.kr/nsj8afac4jpn)
+- [젤다의 전설 시간의 오카리나](https://store.nintendo.co.kr/zeldaocarina)
 
 ## 동작 방식
 

@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 # ── 확인할 상품 (추가하려면 줄을 하나 더 넣으면 돼요) ──
 PRODUCTS = [
     {
-        "url": "https://store.nintendo.co.kr/nsj8afac4jpn",
+        "url": "https://store.nintendo.co.kr/zeldaocarina",
         "name": "젤다의 전설 시간의 오카리나",  # 알림에는 상품 페이지 제목이 우선 쓰임
     },
 ]
@@ -153,8 +153,13 @@ def describe_page(html):
 def detect_stock(html):
     """
     닌텐도 스토어(Magento) 상품 페이지에서 재고 상태를 읽는다.
-    반환: "in"(구매 가능) / "out"(품절) / "unknown"(판단 불가)
+    반환: "in"(구매 가능) / "out"(품절) / "lottery"(추첨 판매) / "unknown"(판단 불가)
     """
+    # 추첨 판매 페이지는 응모 가능이어도 구매 가능이 아니라서 따로 구분
+    #   예: <title>[추첨 판매 응모] 시간의 오카리나 젤다의 전설 ...</title>
+    if "추첨" in page_title(html):
+        return "lottery"
+
     # 1순위: 가격 옆 재고 표시  <div class="stock unavailable" ...><span>품절</span>
     block = re.search(r'product-info-stock-sku.*?class="stock (available|unavailable)"', html, re.S)
     if block:
@@ -325,7 +330,7 @@ def main():
             previous = info.get("status")
             print(f"[{stamp}] {name}: {status} (이전: {previous})")
 
-            if status in ("in", "out") and status != previous:
+            if status in ("in", "out", "lottery") and status != previous:
                 if status == "in":
                     sent = notify(
                         f"🎮 재입고! {name}",
@@ -334,8 +339,11 @@ def main():
                         url,
                     )
                     log.append(f"- **{stamp}** ✅ {name}: 재입고 알림 전송 ({sent}곳)")
-                elif previous == "in":
-                    log.append(f"- **{stamp}** ❌ {name}: 다시 품절")
+                elif status == "lottery":
+                    # 추첨 판매는 알림 없이 기록만, 일반 판매로 바뀌면 그때 알림
+                    log.append(f"- **{stamp}** 🎟️ {name}: 추첨 판매 중 (알림 없음)")
+                elif previous in ("in", "lottery"):
+                    log.append(f"- **{stamp}** ❌ {name}: 품절")
                 else:
                     log.append(f"- **{stamp}** 🆕 {name}: 첫 확인, 품절 상태")
 
