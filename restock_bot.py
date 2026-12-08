@@ -19,7 +19,7 @@ PRODUCTS = [
 # 한 번 실행할 때 1분 간격으로 5번 확인 (cron-job.org가 5분마다 실행)
 CHECKS_PER_RUN = 5
 CHECK_INTERVAL_SECONDS = 60
-MAX_RUN_SECONDS = 6 * 60   # 워크플로 제한 시간(10분) 전에 스스로 끝냄
+MAX_RUN_SECONDS = 200   # 5분 간격 실행이 겹치지 않도록 약 3분 20초 넘으면 새 확인을 시작하지 않음
 
 STATE_FILE = "state.json"
 LOG_FILE = "log.md"
